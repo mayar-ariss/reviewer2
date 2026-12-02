@@ -8,11 +8,13 @@ description: >-
   abstract, introduction, literature review, Methods, Results, Discussion or
   conclusion, the text around figures and tables, the numbers it reports, or a whole
   manuscript before submission. Also use it when the user asks whether a sentence or
-  claim is vague, generic, unsupported, overstated or hard to follow, or how a
-  reviewer would read the draft, even if they never say "review". Rules come from
+  claim is vague, generic, unsupported, overstated or hard to follow, whether each
+  part is described in its place (results in the introduction or Methods, methods
+  or new results in the Discussion), or how a reviewer would read the draft, even if
+  they never say "review". Rules come from
   Swales, Feak, Hyland, Cotos and colleagues, Moreno, Toulmin, Gopen and Swan,
-  Halliday and Hasan, Channell, Grice and Miller; reporting-guideline and spin
-  checks apply to health research only.
+  Halliday and Hasan, Channell, Grice, Miller and the ICMJE; reporting-guideline and
+  spin checks apply to health research only.
 ---
 
 # Reviewer 2: research writing, rule by cited rule
@@ -41,6 +43,7 @@ This skill reviews and revises parts of a research article, and the matching cha
 
 | The user wants checked | Read | Authority |
 |---|---|---|
+| Placement: whether each part is described in its place, not previewed early or mixed into another section: results of the study in the introduction or Methods, methods or new results in the Discussion, details repeated across sections | `rules/placement.md` | ICMJE Recommendations |
 | Claims: their sources, how strongly they are stated, evaluation, self-mention, reporting verbs, and how the text addresses the reader | `rules/claims.md` | Hyland |
 | Data commentary: the text around each figure or table, which results it highlights, how it interprets them; data shown twice; the number of figures and tables against the journal | `rules/data-commentary.md` | Swales & Feak |
 | Argument: whether each main claim has data, a warrant the reader would accept, backing, a stated strength and stated exceptions; whether each figure and table supports a claim | `rules/argument.md` | Toulmin 1958 |
@@ -55,8 +58,9 @@ This skill reviews and revises parts of a research article, and the matching cha
 
 Read only the files the task needs. `rules/index.md` lists every rule in one line each; use it to choose which checks to run, then open only the files whose checks you need.
 
-- **Full review** of a title, abstract, introduction, literature review, Methods, Results or Discussion: read the draft once, note the problems most visible in it, and match them to checks in `rules/index.md`; apply the section's file first (for Methods, both `rules/methods.md` and `rules/methods-structure.md`), then the checks in this order: `rules/data-commentary.md` (for sections that comment on figures or tables), `rules/numbers.md` (for passages that state numbers), `rules/claims.md`, `rules/argument.md` (for argued sections such as the Discussion), `rules/spin.md` (health research only), `rules/reporting.md` (health research only; Methods and Results), `rules/sentences.md`, `rules/cohesion.md`, `rules/vagueness.md`, `rules/unpacking.md`, `rules/informativeness.md`. Run first the checks that address the problems you noted, then the rest in this order.
+- **Full review** of a title, abstract, introduction, literature review, Methods, Results or Discussion: read the draft once, note the problems most visible in it, and match them to checks in `rules/index.md`; apply the section's file first (for Methods, both `rules/methods.md` and `rules/methods-structure.md`), then the checks in this order: `rules/placement.md` (passages whose content belongs to another section), `rules/data-commentary.md` (for sections that comment on figures or tables), `rules/numbers.md` (for passages that state numbers), `rules/claims.md`, `rules/argument.md` (for argued sections such as the Discussion), `rules/spin.md` (health research only), `rules/reporting.md` (health research only; Methods and Results), `rules/sentences.md`, `rules/cohesion.md`, `rules/vagueness.md`, `rules/unpacking.md`, `rules/informativeness.md`. Run first the checks that address the problems you noted, then the rest in this order.
 - **Whole manuscript:** review each section in the paper's order, as a full review, then check the sections against each other:
+  - each part is described in its place: no results of the study in the introduction or Methods, no results or methods that first appear in the Discussion, and where a later part must be mentioned early, a brief pointer to its section rather than a second account (`rules/placement.md`, rules 2–5);
   - any result the title states is supported by the paper (`rules/titles.md`, rule 4);
   - every finding in the abstract appears in the Results (`rules/abstracts.md`, rule 5);
   - each question, hypothesis or purpose set out in the introduction (`rules/introduction.md`, rule 9) has its results reported (`rules/results.md`, rule 1);
