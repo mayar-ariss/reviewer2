@@ -1,6 +1,6 @@
 # Reviewer 2
 
-**An agent skill for writing and revising research articles, and the matching chapters of theses and dissertations, in which every rule cites one named authority. It covers titles, from Hyland and Zou's study of research article titles; abstracts, from Hyland's five moves; introductions, from John M. Swales's Create-a-Research-Space (CARS) model; literature reviews, from Feak and Swales's *Telling a Research Story*; Methods sections, from Swales and Feak's condensed and extended types and Cotos, Huffman and Link's move/step model; Results, from Cotos, Huffman and Link's move/step framework; and Discussions, from Moreno and Swales's functional scheme. It checks the text that comments on figures and tables (Swales and Feak's data commentary). For any part of a paper it also checks the claims and how the text addresses the reader (Ken Hyland), the argument (Toulmin), the sentences (Gopen and Swan), cohesion: what pronouns and *this* point to, whether linking words fit, and whether key terms stay consistent (Halliday and Hasan), vague quantities (Channell), dense or empty wording (Halliday), truisms and obscure wording (Grice); for health research, it also checks completeness against reporting guidelines (EQUATOR) and spin (Boutron and Ravaud).**
+**An agent skill for writing and revising research articles, and the matching chapters of theses and dissertations, in which every rule cites one named authority. It covers titles, from Hyland and Zou's study of research article titles; abstracts, from Hyland's five moves; introductions, from John M. Swales's Create-a-Research-Space (CARS) model; literature reviews, from Feak and Swales's *Telling a Research Story*; Methods sections, from Swales and Feak's condensed and extended types and Cotos, Huffman and Link's move/step model; Results, from Cotos, Huffman and Link's move/step framework; and Discussions, from Moreno and Swales's functional scheme. It checks that each part of the paper is described in its place, not previewed early or mixed into another section (the ICMJE Recommendations), and the text that comments on figures and tables (Swales and Feak's data commentary). For any part of a paper it also checks the claims and how the text addresses the reader (Ken Hyland), the argument (Toulmin), the sentences (Gopen and Swan), cohesion: what pronouns and *this* point to, whether linking words fit, and whether key terms stay consistent (Halliday and Hasan), vague quantities (Channell), dense or empty wording (Halliday), truisms and obscure wording (Grice); for health research, it also checks completeness against reporting guidelines (EQUATOR) and spin (Boutron and Ravaud).**
 
 ```bash
 npx skills add mayar-ariss/reviewer2
@@ -28,6 +28,7 @@ The skill keeps one rules file per part of the text, plus files for checks that 
 | Methods: parts and order | `rules/methods-structure.md` | Cotos, Huffman & Link 2017 |
 | Results | `rules/results.md` | Cotos, Huffman & Link 2015 |
 | Discussions | `rules/discussion.md` | Moreno & Swales 2018 |
+| Placement: each part in its own section | `rules/placement.md` | ICMJE Recommendations |
 | Claims and reader engagement, in any part | `rules/claims.md` | Hyland 2005, 2010, 2017, 2023; Hyland & Jiang 2023 |
 | Data commentary on figures and tables | `rules/data-commentary.md` | Swales & Feak 1995; AWG |
 | Numbers, in any part | `rules/numbers.md` | Miller 2015, 2013 |
@@ -90,6 +91,10 @@ From Cotos, Huffman and Link's move/step framework, built from 900 research arti
 
 From Moreno and Swales's scheme for the Discussion and other closing sections of empirical articles: five moves (background information, restating key results, commenting on them, evaluating the study, drawing implications) and their steps, labelled proposition by proposition. It checks that a Discussion interprets, compares and explains its results, states its contribution and limitations, and shows why the study matters beyond itself.
 
+### Placement
+
+From the ICMJE Recommendations on preparing a manuscript: the introduction gives context and purpose but not the study's own data or conclusions; Methods hold only what was known when the study was planned, and everything the study produced belongs in Results; the Results report every outcome the Methods set up; the Discussion opens with the main findings and interprets them without new results or detailed repetition. It catches later results described early, in the introduction or mixed into the Methods, and findings that appear only in the Discussion. What a section file allows (principal findings announced in some fields' introductions, side observations in Methods, commentary in Results) is not flagged, and where content is genuinely needed early, it asks for a brief pointer to its section rather than a second account. The ICMJE writes for medical journals; in other fields its rules are applied to IMRAD papers as the default, with the target journal's practice deciding.
+
 ### Claims
 
 From Ken Hyland's interpersonal model of metadiscourse and his work on hedging and stance: where each claim comes from, whether its certainty matches its evidence, why and how much fields hedge, explicit evaluation, self-mention, and the commitment carried by reporting verbs such as *show* and *suggest*. It catches sentences that sound authoritative but have no source, no stated evidence and no writer standing behind them. From Hyland's work on engagement, it also checks how the text addresses the reader: directives that impose on readers or steer their thinking, inclusive *we* that leads them to a conclusion, and "obviously" or "of course" claiming agreement the field may not share.
@@ -148,6 +153,7 @@ Once installed, ask your agent the way you normally would:
 - *"Label my Methods subsections by move. Is anything missing or out of order?"*
 - *"Does my text around Table 2 say anything the table doesn't?"*
 - *"My Results section feels like a Discussion. What should move?"*
+- *"Check that each section describes only its own part: am I reporting results in my Methods or introduction?"*
 - *"Label the moves in my Discussion. Did I state the contribution and the limitations?"*
 - *"Check the claims in my Discussion: am I overstating anything?"*
 - *"This paragraph is hard to follow. Check whose story each sentence tells and where the action is."*
@@ -197,6 +203,7 @@ Every rule names its source, and no rule combines authorities. Most rules cite t
 - Halliday, M. A. K. (1993). Some grammatical problems in scientific English. In M. A. K. Halliday & J. R. Martin, *Writing Science: Literacy and Discursive Power*. Falmer.
 - Grice, H. P. (1975). Logic and conversation. Reprinted in *Studies in the Way of Words* (1989). Harvard University Press.
 - Cotos, E., Huffman, S., & Link, S. (2015). Furthering and applying move/step constructs: Technology-driven marshalling of Swalesian genre theory for EAP pedagogy. *Journal of English for Academic Purposes*, 19, 52–72.
+- International Committee of Medical Journal Editors. *Recommendations for the Conduct, Reporting, Editing, and Publication of Scholarly Work in Medical Journals*, section IV.A. https://www.icmje.org/recommendations/
 - EQUATOR Network. Reporting guidelines. https://www.equator-network.org/
 - Boutron, I., & Ravaud, P. (2018). Misrepresentation and distortion of research in biomedical literature. *PNAS*, 115(11), 2613–2619.
 - Cotos, E., Huffman, S., & Link, S. (2017). A move/step model for methods sections: Demonstrating rigour and credibility. *English for Specific Purposes*, 46, 90–106.
