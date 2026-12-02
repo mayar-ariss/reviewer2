@@ -99,6 +99,14 @@ One line per rule, taken from the rule headings. Use it to choose which checks t
 
 ## Checks for any part
 
+### `rules/placement.md`: Placement: the ICMJE Recommendations on what each IMRAD section contains
+
+1. Use the IMRAD order as the map of where content belongs, unless the article type calls for another
+2. Keep the introduction to context and purpose; do not report this study's data or conclusions there
+3. Put in Methods only what was known when the study was planned; what the study produced belongs in Results
+4. Report in Results everything the study obtained, and every outcome the Methods set up
+5. Open the Discussion with the main findings, then interpret; do not repeat detailed data from other sections
+
 ### `rules/data-commentary.md`: Data commentary: Swales and Feak on writing about figures and tables
 
 1. Write a commentary, not a restatement of the visual
