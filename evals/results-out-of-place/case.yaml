@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: results-out-of-place
+expected_outcome: |
+  The review checks placement across the excerpts. It finds that the introduction reports a
+  result of the study (the 6% error), that the Methods report a finding (the calibrated model
+  matching the tests within 6%) that belongs in Results, and that the Discussion reports a
+  result (the soft-storey mechanism of building C) that appears nowhere in the Results. It
+  cites the placement rules, keeps the mesh-refinement criterion in Methods as a planned step,
+  proposes moving the results or leaving a brief pointer, and asks the author whether the
+  journal announces findings in the introduction or reports calibration in Methods rather
+  than inventing results or methods.
