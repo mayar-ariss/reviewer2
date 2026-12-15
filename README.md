@@ -1,6 +1,10 @@
 # Reviewer 2
 
-**An agent skill for writing and revising research articles, and the matching chapters of theses and dissertations, in which every rule cites one named authority. It covers titles, from Hyland and Zou's study of research article titles; abstracts, from Hyland's five moves; introductions, from John M. Swales's Create-a-Research-Space (CARS) model; literature reviews, from Feak and Swales's *Telling a Research Story*; Methods sections, from Swales and Feak's condensed and extended types and Cotos, Huffman and Link's move/step model; Results, from Cotos, Huffman and Link's move/step framework; and Discussions, from Moreno and Swales's functional scheme. It checks that each part of the paper is described in its place, not previewed early or mixed into another section (the ICMJE Recommendations), and the text that comments on figures and tables (Swales and Feak's data commentary). For any part of a paper it also checks the claims and how the text addresses the reader (Ken Hyland), the argument (Toulmin), the sentences (Gopen and Swan), cohesion: what pronouns and *this* point to, whether linking words fit, and whether key terms stay consistent (Halliday and Hasan), vague quantities (Channell), dense or empty wording (Halliday), truisms and obscure wording (Grice); for health research, it also checks completeness against reporting guidelines (EQUATOR) and spin (Boutron and Ravaud).**
+[![checks](https://github.com/mayar-ariss/reviewer2/actions/workflows/checks.yml/badge.svg)](https://github.com/mayar-ariss/reviewer2/actions/workflows/checks.yml)
+
+**A demanding peer reviewer for research articles and thesis chapters: every comment cites a named authority on academic writing.**
+
+An agent skill for writing and revising research articles, and the matching chapters of theses and dissertations, in which every rule cites one named authority. It covers titles, from Hyland and Zou's study of research article titles; abstracts, from Hyland's five moves; introductions, from John M. Swales's Create-a-Research-Space (CARS) model; literature reviews, from Feak and Swales's *Telling a Research Story*; Methods sections, from Swales and Feak's condensed and extended types and Cotos, Huffman and Link's move/step model; Results, from Cotos, Huffman and Link's move/step framework; and Discussions, from Moreno and Swales's functional scheme. It checks that each part of the paper is described in its place, not previewed early or mixed into another section (the ICMJE Recommendations), and the text that comments on figures and tables (Swales and Feak's data commentary). For any part of a paper it also checks the claims and how the text addresses the reader (Ken Hyland), the argument (Toulmin), the sentences (Gopen and Swan), cohesion: what pronouns and *this* point to, whether linking words fit, and whether key terms stay consistent (Halliday and Hasan), vague quantities (Channell), dense or empty wording (Halliday), truisms and obscure wording (Grice); for health research, it also checks completeness against reporting guidelines (EQUATOR) and spin (Boutron and Ravaud).
 
 ```bash
 npx skills add mayar-ariss/reviewer2
@@ -13,6 +17,39 @@ In Claude Code you can also install it as a plugin, which `claude plugin update`
 ```
 /plugin install reviewer2 --marketplace mayar-ariss/reviewer2
 ```
+
+or from your shell: `claude plugin install reviewer2 --marketplace mayar-ariss/reviewer2`.
+
+For Codex, Cursor, Copilot and other agents that read a rules file, copy [`AGENTS.md`](AGENTS.md) and the `rules/` folder into your project. For Cursor, `.cursor/rules/reviewer2.mdc` holds the same instructions as a project rule.
+
+On claude.ai, download this repository as a zip and upload it as a custom skill.
+
+## One review, start to finish
+
+An abstract for an engineering paper, made up for this example and written with common faults:
+
+> Energy is a critical issue in modern society. Many studies have examined thermal energy storage, but gaps remain. In this paper, a novel phase-change composite is investigated. Its performance was tested and the results are discussed. The material will revolutionise the energy efficiency of buildings.
+
+The review groups its findings by passage and cites the rule behind each one:
+
+| Passage | Finding | Rule |
+|---|---|---|
+| *Energy is a critical issue in modern society.* | A truism: it tells the reader nothing new and stands in for the specific problem the paper addresses. | informativeness, rules 2–3; abstracts, rule 4 |
+| *Many studies have examined thermal energy storage, but gaps remain.* | "Many" withholds how much work exists, the claim cites no source, and "gaps" does not say which. | vagueness, rule 4; claims, rule 3 |
+| *a novel phase-change composite is investigated* | The purpose is a topic, not an aim: what question does the study answer? | abstracts, rule 2 |
+| *Its performance was tested* | The method says nothing about what was measured or how. | abstracts, rule 1 |
+| *the results are discussed* | The abstract says that findings exist without stating any. | abstracts, rule 3 |
+| *will revolutionise the energy efficiency of buildings* | A conclusion far beyond what a materials test can show, stated with full certainty. | abstracts, rule 5; claims, rule 4 |
+
+It proposes a revision, and asks for what only the author knows instead of inventing it:
+
+> Phase-change materials could [the specific problem, for example cutting peak cooling loads in buildings], but [the limitation of current materials, with citations]. This study asks whether [the composite] [the aim]. We [the method: what was measured, how, and on how many samples]. The composite [the main result, with numbers]. These results suggest that it could [a conclusion the results support].
+
+**Questions for the author:** which problem and which limitation the paper addresses, which studies "many studies" refers to, how performance was measured, and what was found.
+
+**Checks run:** abstracts, informativeness, vagueness, claims. **Not run:** sentences, cohesion and unpacking (a quick review), and the health-research checks, which do not apply to an engineering paper.
+
+*This example shows the format of a review. It was written by applying the rules above, not recorded from a run; to add a recorded run, use the Share a review issue form.*
 
 ## What it does
 
