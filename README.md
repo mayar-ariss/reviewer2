@@ -49,7 +49,7 @@ It proposes a revision, and asks for what only the author knows instead of inven
 
 **Checks run:** abstracts, informativeness, vagueness, claims. **Not run:** sentences, cohesion and unpacking (a quick review), and the health-research checks, which do not apply to an engineering paper.
 
-*This example shows the format of a review. It was written by applying the rules above, not recorded from a run; to add a recorded run, use the Share a review issue form.*
+*This example shows the format of a review. It was written by applying the rules above, not recorded from a run; to add a recorded run, use the [Share a review](https://github.com/mayar-ariss/reviewer2/issues/new?template=share-a-review.yml) issue form.*
 
 ## What it does
 
@@ -209,7 +209,11 @@ Once installed, ask your agent the way you normally would:
 
 Run the suite from the repository root with `claude plugin eval .`. It runs each case with and without the skill and reports the difference, so you can see what the skill adds. Runs and judge calls use your Claude credentials; `--max-cost-usd` sets a ceiling.
 
-After changing a rule heading, rebuild the index with `python3 scripts/build_index.py`.
+After changing a rule heading, rebuild the index with `python3 scripts/build_index.py`. On every push, GitHub Actions runs `scripts/check_repo.py`, which checks the manifests, the eval files, every rules path the docs name, that the index is current and that `AGENTS.md` and the Cursor rule match, and validates the plugin.
+
+## Share a review
+
+Post a review the skill produced, good or bad, with the [Share a review](https://github.com/mayar-ariss/reviewer2/issues/new?template=share-a-review.yml) form. If a comment misapplies a rule or states something its authority does not say, use [Wrong or unsupported rule](https://github.com/mayar-ariss/reviewer2/issues/new?template=wrong-rule.yml). Questions and suggestions go to [Discussions](https://github.com/mayar-ariss/reviewer2/discussions).
 
 ## Faithful to its sources
 
