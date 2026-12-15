@@ -1,6 +1,7 @@
 {
   "name": "reviewer2",
   "displayName": "Reviewer 2",
+  "version": "1.1.0",
   "description": "Review and revise research articles, theses and dissertations the way a demanding peer reviewer would, with every comment tied to a named authority on academic writing.",
   "author": {
     "name": "Mayar Ariss",
@@ -9,5 +10,7 @@
   "homepage": "https://github.com/mayar-ariss/reviewer2",
   "repository": "https://github.com/mayar-ariss/reviewer2",
   "license": "MIT",
+  "documentationUrl": "https://github.com/mayar-ariss/reviewer2#readme",
+  "supportUrl": "https://github.com/mayar-ariss/reviewer2/issues",
   "keywords": ["academic-writing", "peer-review", "research", "thesis", "manuscript", "editing"]
 }
