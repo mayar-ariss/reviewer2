@@ -1,0 +1,39 @@
+name: Share a review
+description: Post a review reviewer2 produced, good or bad, so others can see how it works.
+title: "Review: "
+body:
+  - type: input
+    id: part
+    attributes:
+      label: Part of the paper
+      description: For example the abstract, an introduction or a Discussion.
+    validations:
+      required: true
+  - type: input
+    id: field
+    attributes:
+      label: Field and target journal or degree
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+      placeholder: Claude Code with Claude Opus, Cursor, Codex...
+  - type: textarea
+    id: draft
+    attributes:
+      label: The draft
+      description: Only text you are free to share.
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: review
+    attributes:
+      label: The review
+      render: markdown
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: What helped, and what did not
