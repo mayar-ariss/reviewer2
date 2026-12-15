@@ -1,0 +1,27 @@
+name: Wrong or unsupported rule
+description: A comment that misapplies a rule, cites the wrong rule, or states something its authority does not say.
+title: "Rule: "
+body:
+  - type: input
+    id: rule
+    attributes:
+      label: The rule cited
+      placeholder: for example introduction, rule 7
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong
+      description: For example the rule does not apply to this passage, a different rule fits, or the source says something else (give the page if you can).
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: The passage and the comment
+      render: markdown
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
